@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "entropy-lib",
+	"version": "${version}",
+	"name": "Entropy Lib",
+	"description": "Library mod used by me!",
+	"authors": [
+		"Entropy159"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/entropy-lib/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.entropy159.lib.EntropyLib"
+		],
+		"client": [
+			"dev.entropy159.lib.client.EntropyLibClient"
+		],
+		"fabric-datagen": [
+			"dev.entropy159.lib.client.datagen.EntropyLibDataGenerator"
+		]
+	},
+	"mixins": [
+		"entropy-lib.mixins.json",
+		{
+			"config": "entropy-lib.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
