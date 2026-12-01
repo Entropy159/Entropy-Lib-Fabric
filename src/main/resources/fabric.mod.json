@@ -3,15 +3,14 @@
 	"id": "entropy-lib",
 	"version": "${version}",
 	"name": "Entropy Lib",
-	"description": "Library mod used by me!",
+	"description": "Library mod for random utilities",
 	"authors": [
 		"Entropy159"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"sources": "https://github.com/Entropy159/Entropy-Lib-Fabric"
 	},
-	"license": "CC0-1.0",
+	"license": "GPLv3",
 	"icon": "assets/entropy-lib/icon.png",
 	"environment": "*",
 	"entrypoints": {
