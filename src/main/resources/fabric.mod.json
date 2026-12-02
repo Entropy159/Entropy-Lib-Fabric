@@ -10,7 +10,7 @@
 	"contact": {
 		"sources": "https://github.com/Entropy159/Entropy-Lib-Fabric"
 	},
-	"license": "GPLv3",
+	"license": "LGPLv2.1",
 	"icon": "assets/entropy-lib/icon.png",
 	"environment": "*",
 	"entrypoints": {
