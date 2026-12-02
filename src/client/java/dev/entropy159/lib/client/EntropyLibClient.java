@@ -2,8 +2,6 @@ package dev.entropy159.lib.client;
 
 import dev.entropy159.lib.EntropyLib;
 import dev.entropy159.lib.client.render.fbo.FBOManager;
-import dev.entropy159.lib.client.render.fbo.atlas.AtlasFBO;
-import dev.entropy159.lib.client.render.fbo.atlas.BlockFBO;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -16,11 +14,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.util.ARGB;
 import net.minecraft.util.Unit;
-import net.minecraft.util.Util;
 
-import java.awt.*;
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -98,11 +93,5 @@ public class EntropyLibClient implements ClientModInitializer {
         });
 
         FBOManager.initEarly();
-
-        var testFBO = FBOManager.register(new BlockFBO(Identifier.withDefaultNamespace("birch_planks"), AtlasFBO.BASIC_PIPELINE));
-        LevelRenderEvents.BEFORE_RENDER_PASS.register(ctx -> {
-            float hue = Util.getMillis() / 5000f;
-            testFBO.setColor(ARGB.color(255, Color.HSBtoRGB(hue, 1, 1)));
-        });
     }
 }

@@ -5,7 +5,9 @@
   "client": [
     "FBOCloseMixin",
     "GLBugFixMixin",
-    "TextureAtlasSpriteMixin"
+    "TextureAtlasSpriteMixin",
+    "GuiItemAtlasMixin",
+    "models.CuboidItemModelWrapperMixin"
   ],
   "injectors": {
     "defaultRequire": 1

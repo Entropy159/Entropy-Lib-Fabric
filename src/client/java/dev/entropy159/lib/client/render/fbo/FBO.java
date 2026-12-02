@@ -180,6 +180,11 @@ public class FBO {
         return getID().withPath(s -> "textures/fbo/" + s + ".png");
     }
 
+    /// Whether this FBO modifies the given texture location. Used for updating items in GUIs
+    public boolean modifiesTexture(Identifier id) {
+        return id.equals(getTextureLocation());
+    }
+
     public FBOTarget getTarget() {
         return target;
     }

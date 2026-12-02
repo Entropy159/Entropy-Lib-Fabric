@@ -98,13 +98,12 @@ public abstract class AtlasFBO extends FBO {
             return;
         }
 
-        var atlas = getAtlas();
         var sprite = getAtlasSprite();
 
         int padding = sprite.entropylib$getPadding();
 
         GpuTexture source = target.getColorTexture();
-        GpuTexture destination = atlas.getTexture();
+        GpuTexture destination = getAtlasTexture();
 
         int width = sprite.entropylib$getWidth();
         int height = sprite.entropylib$getHeight();
@@ -160,15 +159,23 @@ public abstract class AtlasFBO extends FBO {
         return new AtlasFBOTarget(this);
     }
 
+    @Override
+    public boolean modifiesTexture(Identifier id) {
+        return super.modifiesTexture(id) || id.getPath().matches("textures/" + getTextureSubpath() + "/.*");
+    }
+
     /// Gets the subpath of the atlas, e.g. "blocks" for the block atlas
+    ///
     /// @see #getAtlasLocation()
     public abstract String getAtlasPath();
 
     /// Gets the subpath for the textures.
+    ///
     /// @see #getTextureLocation()
     public abstract String getTextureSubpath();
 
     /// The location of the atlas to modify.
+    ///
     /// @see #getAtlas()
     public Identifier getAtlasLocation() {
         return Identifier.withDefaultNamespace(getAtlasPath());
@@ -177,6 +184,11 @@ public abstract class AtlasFBO extends FBO {
     /// The atlas to modify.
     public AbstractTexture getAtlas() {
         return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(getAtlasLocation());
+    }
+
+    /// The GpuTexture of the atlas to render to.
+    public GpuTexture getAtlasTexture() {
+        return getAtlas().getTexture();
     }
 
     /// Gets the sprite in the atlas. If {@link #getAtlas()} does not return a TextureAtlas then this must be overridden too.

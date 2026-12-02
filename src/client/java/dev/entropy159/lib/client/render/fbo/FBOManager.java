@@ -42,6 +42,14 @@ public class FBOManager {
         return FBOS.get(id);
     }
 
+    public static boolean hasFBO(Identifier id) {
+        return getFBO(id) != null;
+    }
+
+    public static boolean textureHasFBO(Identifier id) {
+        return FBOS.values().stream().anyMatch(fbo -> fbo.modifiesTexture(id));
+    }
+
     public static void forEach(BiConsumer<Identifier, FBO> action) {
         FBOS.forEach(action);
     }
