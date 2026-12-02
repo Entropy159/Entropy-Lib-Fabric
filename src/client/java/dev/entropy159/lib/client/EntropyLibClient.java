@@ -4,6 +4,7 @@ import dev.entropy159.lib.EntropyLib;
 import dev.entropy159.lib.client.render.fbo.FBOManager;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
@@ -92,6 +93,6 @@ public class EntropyLibClient implements ClientModInitializer {
             });
         });
 
-        FBOManager.initEarly();
+        ClientLifecycleEvents.CLIENT_STARTED.register(client -> FBOManager.initEarly());
     }
 }

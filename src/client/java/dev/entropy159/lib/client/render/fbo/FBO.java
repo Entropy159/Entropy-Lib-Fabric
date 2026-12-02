@@ -330,19 +330,20 @@ public class FBO {
         return this;
     }
 
-    /// Shortcut for setting a texture as the Sampler1 uniform.
-    /// Sets the Sampler1 uniform but also gets the texture before rendering to prevent trying to load a texture during rendering.
+    /// Shortcut for setting a texture as a sampler uniform.
+    /// Sets the uniform but also gets the texture before rendering to prevent trying to load a texture during rendering.
     ///
-    /// @param id The location of the texture
-    public FBO setSampler1(Identifier id, FilterMode filterMode) {
+    /// @param name The name of the sampler's uniform
+    /// @param id   The location of the texture
+    public FBO setSampler(String name, Identifier id, FilterMode filterMode) {
         appendPreRender(() -> Minecraft.getInstance().getTextureManager().getTexture(id));
-        appendUniforms(pass -> pass.setUniform("Sampler1", Minecraft.getInstance().getTextureManager().getTexture(id).getTextureView(), RenderSystem.getSamplerCache().getClampToEdge(filterMode)));
+        appendUniforms(pass -> pass.setUniform(name, Minecraft.getInstance().getTextureManager().getTexture(id).getTextureView(), RenderSystem.getSamplerCache().getClampToEdge(filterMode)));
         return this;
     }
 
-    /// Calls {@link #setSampler1(Identifier, FilterMode)} with the filter mode as NEAREST.
-    public FBO setSampler1(Identifier id) {
-        return setSampler1(id, FilterMode.NEAREST);
+    /// Calls {@link #setSampler(String, Identifier, FilterMode)} with the filter mode as NEAREST.
+    public FBO setSampler(String name, Identifier id) {
+        return setSampler(name, id, FilterMode.NEAREST);
     }
 
     /// Whether to call {@link #init()} after resource loading. If false, will initialize during mod initialization.

@@ -1,5 +1,6 @@
 package dev.entropy159.lib.client.render.fbo;
 
+import dev.entropy159.lib.EntropyLib;
 import net.minecraft.resources.Identifier;
 
 import java.util.LinkedHashMap;
@@ -29,11 +30,13 @@ public class FBOManager {
     }
 
     public static void initEarly() {
+        EntropyLib.LOGGER.info("Initializing early FBOs...");
         FBOS.values().stream().filter(fbo -> !fbo.lateInit()).forEach(FBO::init);
         earlyInitialized = true;
     }
 
     public static void initLate() {
+        EntropyLib.LOGGER.info("Initializing late FBOs...");
         FBOS.values().stream().filter(FBO::lateInit).forEach(FBO::init);
         lateInitialized = true;
     }
