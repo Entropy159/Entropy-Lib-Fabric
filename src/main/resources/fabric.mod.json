@@ -8,7 +8,9 @@
 		"Entropy159"
 	],
 	"contact": {
-		"sources": "https://github.com/Entropy159/Entropy-Lib-Fabric"
+		"sources": "https://github.com/Entropy159/Entropy-Lib-Fabric",
+		"issues": "https://github.com/Entropy159/Entropy-Lib-Fabric/issues",
+		"homepage": "https://wiki.entropy159.dev/docs/entropy-lib-fabric"
 	},
 	"license": "LGPLv2.1",
 	"icon": "assets/entropy-lib/icon.png",
