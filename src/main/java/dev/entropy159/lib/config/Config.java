@@ -7,7 +7,7 @@ import com.google.gson.TypeAdapter;
 import dev.entropy159.lib.EntropyLib;
 import dev.entropy159.lib.config.adapter.BlockStateAdapter;
 import dev.entropy159.lib.config.adapter.ColorAdapter;
-import dev.entropy159.lib.config.adapter.ConfigDefaults;
+import dev.entropy159.lib.config.adapter.RecordDefaults;
 import dev.entropy159.lib.config.adapter.IdentifierAdapter;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.resources.Identifier;
@@ -29,7 +29,7 @@ public abstract class Config {
     private static final GsonBuilder GSON = new GsonBuilder()
             .setPrettyPrinting()
             .enableComplexMapKeySerialization()
-            .registerTypeAdapterFactory(new ConfigDefaults());
+            .registerTypeAdapterFactory(new RecordDefaults());
     private static final HashMap<Class<? extends Config>, Config> CONFIGS = new HashMap<>();
 
     /// The name of the configuration file. Do not include the extension

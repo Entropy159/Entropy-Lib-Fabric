@@ -7,7 +7,8 @@ import com.google.gson.stream.JsonWriter;
 
 import java.io.IOException;
 
-public class ConfigDefaults implements TypeAdapterFactory {
+/// Lets records declare a DEFAULT field to pull default values from if they don't exist in the config JSON
+public class RecordDefaults implements TypeAdapterFactory {
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
         if (!type.getRawType().isRecord()) {
