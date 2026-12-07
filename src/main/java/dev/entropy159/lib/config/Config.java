@@ -7,8 +7,8 @@ import com.google.gson.TypeAdapter;
 import dev.entropy159.lib.EntropyLib;
 import dev.entropy159.lib.config.adapter.BlockStateAdapter;
 import dev.entropy159.lib.config.adapter.ColorAdapter;
-import dev.entropy159.lib.config.adapter.RecordDefaults;
 import dev.entropy159.lib.config.adapter.IdentifierAdapter;
+import dev.entropy159.lib.config.adapter.RecordDefaults;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
@@ -19,7 +19,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.function.Consumer;
 
 /// Simple GSON-based config system. Handles saving and loading.
@@ -62,8 +64,14 @@ public abstract class Config {
         apply(load(this));
     }
 
+    public void afterLoad() {
+    }
+
     /// Registers and loads a given config.
     public static <T extends Config> T register(T defaultConfig) {
+        if (CONFIGS.values().stream().anyMatch(config -> defaultConfig.getFileName().equals(config.getFileName()))) {
+            throw new IllegalArgumentException("Cannot register config, filename " + defaultConfig.getFileName() + " is already taken!");
+        }
         var config = load(defaultConfig);
         CONFIGS.put(config.getClass(), config);
         return config;
@@ -79,12 +87,19 @@ public abstract class Config {
 
     @SuppressWarnings("unchecked")
     public static <T extends Config> T get(Class<T> configClass) {
+        if (!CONFIGS.containsKey(configClass)) {
+            throw new IllegalArgumentException("No config registered for class " + configClass.getName());
+        }
         return (T) CONFIGS.get(configClass);
     }
 
     @SuppressWarnings("unchecked")
     public static <T extends Config> T getOrDefault(Class<? extends Config> configClass, T defaultValue) {
         return (T) CONFIGS.getOrDefault(configClass, defaultValue);
+    }
+
+    public static Collection<Config> getAll() {
+        return List.copyOf(CONFIGS.values());
     }
 
     public static void forEach(Consumer<? super Config> action) {
@@ -114,6 +129,7 @@ public abstract class Config {
             }
         }
         config.trySave();
+        config.afterLoad();
         return config;
     }
 

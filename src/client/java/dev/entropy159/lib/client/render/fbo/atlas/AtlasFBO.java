@@ -77,6 +77,10 @@ public abstract class AtlasFBO extends FBO {
 
     @Override
     public void render() {
+        if (!shouldRender()) {
+            return;
+        }
+
         getPreRender().run();
 
         AtlasFBOTarget target = (AtlasFBOTarget) getTarget();
@@ -191,11 +195,16 @@ public abstract class AtlasFBO extends FBO {
         return getAtlas().getTexture();
     }
 
+    public Identifier getAtlasSpriteLocation() {
+        return getID().withPath(p -> getTextureSubpath() + "/" + p);
+    }
+
     /// Gets the sprite in the atlas. If {@link #getAtlas()} does not return a TextureAtlas then this must be overridden too.
+    ///
     /// @see #getAtlas()
     public AtlasSpriteObject getAtlasSprite() {
         if (getAtlas() instanceof TextureAtlas texAtlas) {
-            return (AtlasSpriteObject) texAtlas.getSprite(getID().withPath(p -> getTextureSubpath() + "/" + p));
+            return (AtlasSpriteObject) texAtlas.getSprite(getAtlasSpriteLocation());
         }
         throw new NotImplementedException("If getAtlas() is changed to not return a TextureAtlas, then getAtlasSprite() must also be changed to return a valid SpriteObject!");
     }

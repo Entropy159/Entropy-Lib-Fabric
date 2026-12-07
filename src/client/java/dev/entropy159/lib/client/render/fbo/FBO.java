@@ -8,10 +8,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.renderpearl.api.GpuFormat;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.commands.RenderPass;
-import com.mojang.renderpearl.api.pipeline.BlendFunction;
-import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.*;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.renderpearl.api.textures.GpuTexture;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
@@ -32,10 +29,14 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 /// A handler to render shaders to textures. You can use this class or check out some subclasses for specific use cases.
 /// If extending this class, try to use getter methods instead of instance variables for easier subclassing.
 public class FBO {
+    /// Blend function to overwrite destination while keeping source color and transparency.
+    public static final BlendFunction OVERWRITE = new BlendFunction(BlendFactor.ONE, BlendFactor.ZERO);
+
     /// Snippet for easy render pipeline creation.
     public static final RenderPipeline.Snippet BASIC_PIPELINE_SNIPPET = createBasicSnippet();
 
@@ -56,6 +57,7 @@ public class FBO {
     };
     private Runnable postRender = () -> {
     };
+    private Supplier<Boolean> shouldRender = () -> true;
     private FBOTarget target;
     public boolean debugGuiRender = false;
 
@@ -101,6 +103,9 @@ public class FBO {
     }
 
     public void render() {
+        if (!shouldRender()) {
+            return;
+        }
         getPreRender().run();
         var target = getTarget();
         if (target == null) {
@@ -346,6 +351,15 @@ public class FBO {
         return setSampler(name, id, FilterMode.NEAREST);
     }
 
+    /// Sets the condition for whether the FBO should render.
+    public void setShouldRender(Supplier<Boolean> condition) {
+        this.shouldRender = condition;
+    }
+
+    public boolean shouldRender() {
+        return shouldRender.get();
+    }
+
     /// Whether to call {@link #init()} after resource loading. If false, will initialize during mod initialization.
     public boolean lateInit() {
         return false;
@@ -364,7 +378,7 @@ public class FBO {
                 .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
                 .withPrimitiveTopology(PrimitiveTopology.TRIANGLE_FAN)
                 .withDepthStencilState(Optional.empty())
-                .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
+                .withColorTargetState(new ColorTargetState(OVERWRITE))
                 .withCull(false)
                 .buildSnippet();
     }
