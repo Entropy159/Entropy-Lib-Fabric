@@ -1,6 +1,7 @@
 package dev.entropy159.lib.client.render.fbo;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.blaze3d.platform.TextureUtil;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
@@ -14,6 +15,7 @@ import com.mojang.renderpearl.api.textures.GpuTexture;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import com.mojang.renderpearl.api.vertex.VertexFormat;
 import dev.entropy159.lib.EntropyLib;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.texture.AbstractTexture;
@@ -25,6 +27,7 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector4f;
 import org.jspecify.annotations.NonNull;
 
+import java.nio.file.Path;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalDouble;
@@ -60,6 +63,7 @@ public class FBO {
     private Supplier<Boolean> shouldRender = () -> true;
     private FBOTarget target;
     public boolean debugGuiRender = false;
+    private boolean dumpNextFrame = false;
 
     public FBO(Identifier id, RenderPipeline pipeline, int width, int height, VertexFormat vertexFormat, GpuFormat colorFormat, GpuFormat depthFormat) {
         if (!colorFormat.hasColorAspect()) {
@@ -122,6 +126,12 @@ public class FBO {
         }
 
         renderInternal(target.getColorTextureView(), new RenderPass.RenderArea(0, 0, target.width, target.height), getUniforms());
+
+        if (dumpNextFrame) {
+            dumpNextFrame = false;
+            var folder = FabricLoader.getInstance().getGameDir().resolve("fbo-dumps");
+            dumpContents(folder);
+        }
 
         getPostRender().run();
     }
@@ -369,6 +379,18 @@ public class FBO {
         var target = getTarget();
         if (target != null) {
             target.destroyBuffers();
+        }
+    }
+
+    public void dumpCurrent() {
+        dumpNextFrame = true;
+    }
+
+    protected void dumpContents(Path folder) {
+        folder.toFile().mkdir();
+        var texture = getTarget().getColorTexture();
+        if (texture != null) {
+            TextureUtil.writeAsPNG(folder, getID().toLanguageKey(), texture, texture.getMipLevels(), color -> color);
         }
     }
 

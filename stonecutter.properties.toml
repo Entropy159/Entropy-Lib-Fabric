@@ -1,0 +1,21 @@
+# See https://stonecutter.kikugie.dev/wiki/v2/reference/gradle-api/structured-properties
+mod.id = "entropy-lib"
+mod.name = "Entropy Lib"
+mod.group = "dev.entropy159.lib"
+mod.version = "1.0.0"
+
+publish.maven = true
+publish.maven_url = "https://maven.entropy159.dev/releases"
+
+deps.fabric_loader = "0.20.1"
+loomx.loom_version = "1.20.1"
+
+["26.3"]
+# Mod compatibility range in fabric.mod.json
+mod.mc_compat = "26.3"
+
+# List of releases to be marked compatible on Modrinth/Curseforge
+mod.mc_releases = ["26.3"]
+
+# Per-version dependencies
+deps.fabric_api = "0.169.0+26.3"

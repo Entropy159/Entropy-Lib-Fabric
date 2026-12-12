@@ -1,14 +1,8 @@
 {
   "required": true,
   "package": "dev.entropy159.lib.client.mixin",
-  "compatibilityLevel": "JAVA_25",
+  "compatibilityLevel": "${java}",
   "client": [
-    "GameRendererMixin",
-    "GLBugFixMixin",
-    "TextureAtlasSpriteMixin",
-    "GuiItemAtlasMixin",
-    "TextureAliasMixin",
-    "models.CuboidItemModelWrapperMixin"
   ],
   "injectors": {
     "defaultRequire": 1

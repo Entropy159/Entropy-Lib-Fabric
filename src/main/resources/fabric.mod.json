@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "entropy-lib",
+	"id": "${id}",
 	"version": "${version}",
-	"name": "Entropy Lib",
+	"name": "${name}",
 	"description": "Library mod for random utilities",
 	"authors": [
 		"Entropy159"
@@ -13,19 +13,8 @@
 		"homepage": "https://wiki.entropy159.dev/docs/entropy-lib-fabric"
 	},
 	"license": "LGPLv2.1",
-	"icon": "assets/entropy-lib/icon.png",
+	"icon": "assets/${id}/icon.png",
 	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"dev.entropy159.lib.EntropyLib"
-		],
-		"client": [
-			"dev.entropy159.lib.client.EntropyLibClient"
-		],
-		"fabric-datagen": [
-			"dev.entropy159.lib.client.datagen.EntropyLibDataGenerator"
-		]
-	},
 	"mixins": [
 		"entropy-lib.mixins.json",
 		{
@@ -35,8 +24,7 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.3",
-		"java": ">=25",
+		"minecraft": "${minecraft}",
 		"fabric-api": "*"
 	}
 }

@@ -1,7 +1,8 @@
-package dev.entropy159.lib.client.config;
+package dev.entropy159.lib.client.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import dev.entropy159.lib.client.config.ClientConfig;
 import dev.entropy159.lib.config.Config;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.network.chat.Component;
