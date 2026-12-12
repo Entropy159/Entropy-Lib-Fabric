@@ -1,7 +1,6 @@
 package dev.entropy159.lib.client.mixin;
 
 import dev.entropy159.lib.client.render.RenderUtils;
-import dev.entropy159.lib.client.render.fbo.FBOManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
 import net.minecraft.client.renderer.GameRenderer;
@@ -21,7 +20,6 @@ public abstract class GameRendererMixin {
 
     @Inject(method = "close", at = @At("TAIL"))
     private void onClose(CallbackInfo ci) {
-        FBOManager.closeAll();
         RenderUtils.close();
     }
 }

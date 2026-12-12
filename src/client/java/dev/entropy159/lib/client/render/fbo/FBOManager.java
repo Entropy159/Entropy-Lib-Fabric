@@ -1,6 +1,7 @@
 package dev.entropy159.lib.client.render.fbo;
 
 import dev.entropy159.lib.EntropyLib;
+import dev.entropy159.lib.client.render.RenderUtils;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
@@ -8,6 +9,7 @@ import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.util.Unit;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.LinkedHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -36,6 +38,7 @@ public class FBOManager {
         return fbo;
     }
 
+    @ApiStatus.Internal
     public static void init() {
         LevelRenderEvents.BEFORE_RENDER_PASS.register(ctx -> {
             renderAll();
@@ -55,15 +58,17 @@ public class FBOManager {
         });
 
         ClientLifecycleEvents.CLIENT_STARTED.register(client -> initEarly());
+
+        RenderUtils.addOnClose(FBOManager::closeAll);
     }
 
-    public static void initEarly() {
+    private static void initEarly() {
         EntropyLib.LOGGER.info("Initializing early FBOs...");
         FBOS.values().stream().filter(fbo -> !fbo.lateInit()).forEach(FBO::init);
         earlyInitialized = true;
     }
 
-    public static void initLate() {
+    private static void initLate() {
         EntropyLib.LOGGER.info("Initializing late FBOs...");
         FBOS.values().stream().filter(FBO::lateInit).forEach(FBO::init);
         lateInitialized = true;
@@ -85,11 +90,11 @@ public class FBOManager {
         FBOS.forEach(action);
     }
 
-    public static void renderAll() {
+    private static void renderAll() {
         FBOS.values().forEach(FBO::render);
     }
 
-    public static void closeAll() {
+    private static void closeAll() {
         FBOS.values().forEach(FBO::close);
     }
 }
